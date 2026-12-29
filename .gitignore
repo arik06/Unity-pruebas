@@ -1,0 +1,17 @@
+node_modules/
+.pnpm-store/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.aws/
+.terraform/
+*.tfstate
+*.tfstate.*
+.localstack/
+*.log
+.DS_Store
+Thumbs.db
