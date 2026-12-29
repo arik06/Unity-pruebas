@@ -1,4 +1,5 @@
 import ReactThreeTestRenderer from '@react-three/test-renderer';
+import type { Mesh, MeshStandardMaterial } from 'three';
 import { describe, expect, it } from 'vitest';
 import { ServerRack } from './ServerRack';
 
@@ -24,7 +25,7 @@ describe('ServerRack', () => {
     const meshes = renderer.scene.findAllByType('Mesh');
     const intensities = meshes
       .map((mesh) => {
-        const material = mesh.instance.material as { emissiveIntensity?: number };
+        const material = (mesh.instance as Mesh).material as Partial<MeshStandardMaterial>;
         return material.emissiveIntensity;
       })
       .filter((value): value is number => value === 0.2 || value === 2.2);
